@@ -1,0 +1,23 @@
+<header class="nav-wrap">
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand__logo"><i class="fa-solid fa-user-doctor"></i></span>
+      <span class="brand__text">
+        <span class="brand__name">Dr. Diagnosis</span>
+        <span class="brand__tagline">{{ tagline }}</span>
+      </span>
+    </a>
+
+    <div class="nav__links">
+      <a class="nav__link" href="{{ url_for('index') }}">Home</a>
+      {% if current_user %}
+      <a class="nav__link" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="nav__link nav__link--danger" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+      <a class="nav__link" href="{{ url_for('login') }}">Login</a>
+      <a class="nav__link nav__link--pill" href="{{ url_for('signup') }}">Signup</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+

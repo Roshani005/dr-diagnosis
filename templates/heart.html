@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heart Disease Prediction — Dr. Diagnosis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="page">
+      <section class="module fade-in">
+        <div class="module__head">
+          <div class="module__title">
+            <div class="module__icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div>
+              <h1>Heart Disease Prediction</h1>
+              <p class="muted">
+                Enter your cardiovascular health indicators for an early heart-risk assessment.
+              </p>
+            </div>
+          </div>
+          <a class="btn btn--ghost" href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+          </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+          <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="card card--wide">
+          <form class="form form--grid" method="POST" action="{{ url_for('heart') }}" data-loading="true">
+            <div class="field">
+              <label>Age</label>
+              <div class="input">
+                <i class="fa-solid fa-user"></i>
+                <input type="number" name="age" min="1" max="120" placeholder="Enter your age" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Gender</label>
+              <div class="input">
+                <i class="fa-solid fa-venus-mars"></i>
+                <select name="gender" required>
+                  <option value="" selected disabled>Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Chest Pain Type</label>
+              <div class="input">
+                <i class="fa-solid fa-heart-crack"></i>
+                <select name="chest_pain" required>
+                  <option value="" selected disabled>Select type</option>
+                  <option value="Typical">Typical angina</option>
+                  <option value="Atypical">Atypical angina</option>
+                  <option value="Non-anginal">Non-anginal pain</option>
+                  <option value="Asymptomatic">Asymptomatic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Cholesterol Level</label>
+              <div class="input">
+                <i class="fa-solid fa-flask"></i>
+                <select name="cholesterol" required>
+                  <option value="" selected disabled>Select level</option>
+                  <option value="Low">Low</option>
+                  <option value="Normal">Normal</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Resting Blood Pressure (mmHg)</label>
+              <div class="input">
+                <i class="fa-solid fa-gauge-high"></i>
+                <input
+                  type="number"
+                  name="resting_bp_value"
+                  min="80"
+                  max="220"
+                  step="1"
+                  placeholder="e.g. 128"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Heart Rate (bpm)</label>
+              <div class="input">
+                <i class="fa-solid fa-wave-square"></i>
+                <input type="number" name="hr" min="30" max="220" placeholder="e.g. 86" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Smoking Habit</label>
+              <div class="input">
+                <i class="fa-solid fa-ban-smoking"></i>
+                <select name="smoking" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Exercise Frequency</label>
+              <div class="input">
+                <i class="fa-solid fa-person-running"></i>
+                <select name="exercise" required>
+                  <option value="" selected disabled>Select frequency</option>
+                  <option value="None">None</option>
+                  <option value="Light">1–2 days/week</option>
+                  <option value="Moderate">3–4 days/week</option>
+                  <option value="Frequent">5+ days/week</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Family History of Heart Disease</label>
+              <div class="input">
+                <i class="fa-solid fa-people-group"></i>
+                <select name="family_history" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Diabetes History</label>
+              <div class="input">
+                <i class="fa-solid fa-notes-medical"></i>
+                <select name="diabetes_history" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Stress Level</label>
+              <div class="input">
+                <i class="fa-solid fa-brain"></i>
+                <select name="stress" required>
+                  <option value="" selected disabled>Select level</option>
+                  <option value="Low">Low</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                Check Result
+              </button>
+              <span class="helper">
+                <i class="fa-solid fa-circle-info"></i>
+                Awareness only — not a medical diagnosis.
+              </span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  </body>
+</html>
+

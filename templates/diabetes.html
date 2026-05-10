@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diabetes Prediction — Dr. Diagnosis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="page">
+      <section class="module fade-in">
+        <div class="module__head">
+          <div class="module__title">
+            <div class="module__icon"><i class="fa-solid fa-droplet"></i></div>
+            <div>
+              <h1>Diabetes Prediction</h1>
+              <p class="muted">
+                Enter key health indicators to generate a diabetes risk assessment.
+              </p>
+            </div>
+          </div>
+          <a class="btn btn--ghost" href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+          </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+          <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="card card--wide">
+          <form class="form form--grid" method="POST" action="{{ url_for('diabetes') }}" data-loading="true">
+            <div class="field">
+              <label>Age</label>
+              <div class="input">
+                <i class="fa-solid fa-user"></i>
+                <input type="number" name="age" min="1" max="120" placeholder="Enter your age" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Gender</label>
+              <div class="input">
+                <i class="fa-solid fa-venus-mars"></i>
+                <select name="gender" required>
+                  <option value="" selected disabled>Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>BMI (Body Mass Index)</label>
+              <div class="input">
+                <i class="fa-solid fa-weight-scale"></i>
+                <input
+                  type="number"
+                  name="bmi"
+                  step="0.1"
+                  min="10"
+                  max="60"
+                  placeholder="e.g. 24.5"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Glucose Level (mg/dL)</label>
+              <div class="input">
+                <i class="fa-solid fa-vial"></i>
+                <input
+                  type="number"
+                  name="glucose"
+                  step="1"
+                  min="50"
+                  max="400"
+                  placeholder="e.g. 110"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Blood Pressure (mmHg)</label>
+              <div class="input">
+                <i class="fa-solid fa-gauge-high"></i>
+                <input
+                  type="number"
+                  name="bp"
+                  step="1"
+                  min="40"
+                  max="220"
+                  placeholder="e.g. 120"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Insulin Level</label>
+              <div class="input">
+                <i class="fa-solid fa-syringe"></i>
+                <input
+                  type="number"
+                  name="insulin"
+                  step="1"
+                  min="0"
+                  max="350"
+                  placeholder="e.g. 90"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Physical Activity</label>
+              <div class="input">
+                <i class="fa-solid fa-person-running"></i>
+                <select name="activity" required>
+                  <option value="" selected disabled>Select activity level</option>
+                  <option value="Sedentary">Sedentary (rare exercise)</option>
+                  <option value="Light">Light (1–2 days/week)</option>
+                  <option value="Moderate">Moderate (3–4 days/week)</option>
+                  <option value="Active">Active (5+ days/week)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Smoking Habit</label>
+              <div class="input">
+                <i class="fa-solid fa-ban-smoking"></i>
+                <select name="smoking" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Family History of Diabetes</label>
+              <div class="input">
+                <i class="fa-solid fa-people-group"></i>
+                <select name="family_history" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Frequent Urination</label>
+              <div class="input">
+                <i class="fa-solid fa-droplet"></i>
+                <select name="frequent_urination" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Excessive Thirst</label>
+              <div class="input">
+                <i class="fa-solid fa-glass-water"></i>
+                <select name="excessive_thirst" required>
+                  <option value="" selected disabled>Select option</option>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                Check Result
+              </button>
+              <span class="helper">
+                <i class="fa-solid fa-circle-info"></i>
+                Awareness only — not a medical diagnosis.
+              </span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  </body>
+</html>
+

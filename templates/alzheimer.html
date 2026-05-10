@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alzheimer Detection — Dr. Diagnosis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="page">
+      <section class="module fade-in">
+        <div class="module__head">
+          <div class="module__title">
+            <div class="module__icon"><i class="fa-solid fa-brain"></i></div>
+            <div>
+              <h1>Alzheimer Detection</h1>
+              <p class="muted">
+                A short cognitive screening assessment designed to support early awareness.
+              </p>
+            </div>
+          </div>
+          <a class="btn btn--ghost" href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+          </a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+          <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="card card--wide">
+          <form class="quiz" method="POST" action="{{ url_for('alzheimer') }}" data-loading="true">
+            <div class="quiz__grid">
+              {% for item in questions %}
+              {% set idx = loop.index0 %}
+              <div class="quiz__q">
+                <div class="quiz__qhead">
+                  <span class="chip">Q{{ loop.index }}</span>
+                  <h3>{{ item.q }}</h3>
+                </div>
+                <div class="quiz__options">
+                  {% for opt in item.options %}
+                  <label class="option">
+                    <input type="radio" name="q{{ idx }}" value="{{ opt[0] }}" required />
+                    <span class="option__box">
+                      <span class="option__key">{{ opt[0] }}</span>
+                      <span class="option__label">{{ opt[1] }}</span>
+                    </span>
+                  </label>
+                  {% endfor %}
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Check Result
+              </button>
+              <span class="helper">
+                <i class="fa-solid fa-circle-info"></i>
+                Awareness only — not a medical diagnosis.
+              </span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  </body>
+</html>
+

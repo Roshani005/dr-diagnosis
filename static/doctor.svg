@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" role="img" aria-label="Animated doctor illustration">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="0.5" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Soft background blobs -->
+  <g opacity="0.35">
+    <circle cx="160" cy="140" r="92" fill="#C4B5FD"/>
+    <circle cx="380" cy="160" r="78" fill="#38BDF8"/>
+    <circle cx="310" cy="410" r="96" fill="#7C3AED"/>
+  </g>
+
+  <!-- Doctor -->
+  <g filter="url(#s)">
+    <!-- Body coat -->
+    <path d="M155 430c10-88 68-142 105-142s95 54 105 142c2 18-12 34-30 34H185c-18 0-32-16-30-34Z" fill="#FFFFFF" opacity="0.96"/>
+    <path d="M188 456c8-62 40-104 72-120 32 16 64 58 72 120H188Z" fill="#F1F5F9" opacity="0.95"/>
+
+    <!-- Shirt -->
+    <path d="M214 322c16-10 30-16 46-16s30 6 46 16v52H214v-52Z" fill="url(#g)"/>
+    <path d="M255 318h10v112h-10z" fill="#FFFFFF" opacity="0.75"/>
+
+    <!-- Head -->
+    <circle cx="260" cy="220" r="76" fill="#FFE4D6"/>
+    <!-- Hair -->
+    <path d="M192 214c8-58 48-84 92-84s84 26 92 84c-18-18-44-26-92-26s-74 8-92 26Z" fill="#0F172A" opacity="0.92"/>
+    <path d="M204 228c12-18 32-28 56-28 22 0 42 10 56 28" fill="none" stroke="#0F172A" stroke-width="12" stroke-linecap="round" opacity="0.25"/>
+
+    <!-- Face -->
+    <circle cx="232" cy="232" r="8" fill="#0F172A" opacity="0.85"/>
+    <circle cx="288" cy="232" r="8" fill="#0F172A" opacity="0.85"/>
+    <path d="M238 262c10 10 34 10 44 0" fill="none" stroke="#0F172A" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Stethoscope -->
+    <path d="M222 292c0 22 18 40 40 40s40-18 40-40" fill="none" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M222 292v-18M302 292v-18" fill="none" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="336" cy="338" r="16" fill="#0F172A" opacity="0.65"/>
+    <path d="M302 322c18 2 26 8 34 16" fill="none" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Badge -->
+    <rect x="306" y="354" width="60" height="44" rx="12" fill="#FFFFFF" opacity="0.92"/>
+    <path d="M336 362v28M322 376h28" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Hand wave sparkles (animated via CSS on page) -->
+  <g id="sparkles">
+    <path d="M404 250l10 18 20 10-20 10-10 18-10-18-20-10 20-10 10-18Z" fill="#FFFFFF" opacity="0.7"/>
+    <circle cx="422" cy="312" r="6" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="394" cy="296" r="4" fill="#FFFFFF" opacity="0.55"/>
+  </g>
+</svg>
+

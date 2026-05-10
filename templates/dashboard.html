@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Dr. Diagnosis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="page">
+      <section class="dash fade-in">
+        <div class="dash__head">
+          <div>
+            <h1>Welcome, <span class="grad-text">{{ name }}</span></h1>
+            <p class="muted">
+              Choose a module below to check your health risk indicators.
+            </p>
+          </div>
+          <div class="dash__status">
+            <span class="chip">
+              <i class="fa-solid fa-circle-check"></i>
+              Logged in
+            </span>
+            <span class="chip chip--muted">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              ML-based risk insights
+            </span>
+          </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+          <div class="alert alert--{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="grid grid--4">
+          <article class="card card--action hover-pop">
+            <div class="card__top">
+              <div class="card__icon card__icon--grad">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <span class="chip chip--muted">Cognitive</span>
+            </div>
+            <h3>Alzheimer Detection</h3>
+            <p>Short assessment to support early cognitive health awareness.</p>
+            <a class="btn btn--primary" href="{{ url_for('alzheimer') }}">
+              <i class="fa-solid fa-clipboard-question"></i>
+              Check Now
+            </a>
+          </article>
+
+          <article class="card card--action hover-pop">
+            <div class="card__top">
+              <div class="card__icon card__icon--grad">
+                <i class="fa-solid fa-heart-circle-bolt"></i>
+              </div>
+              <span class="chip chip--muted">Cardio</span>
+            </div>
+            <h3>Heart Disease Prediction</h3>
+            <p>Estimates cardiovascular risk using key vitals and category inputs.</p>
+            <a class="btn btn--primary" href="{{ url_for('heart') }}">
+              <i class="fa-solid fa-heart-pulse"></i>
+              Check Now
+            </a>
+          </article>
+
+          <article class="card card--action hover-pop">
+            <div class="card__top">
+              <div class="card__icon card__icon--grad">
+                <i class="fa-solid fa-head-side-virus"></i>
+              </div>
+              <span class="chip chip--muted">Mental health</span>
+            </div>
+            <h3>Depression Check</h3>
+            <p>Quick self-assessment to reflect on mood, sleep, and daily functioning.</p>
+            <a class="btn btn--primary" href="{{ url_for('depression') }}">
+              <i class="fa-solid fa-clipboard-check"></i>
+              Check Now
+            </a>
+          </article>
+
+          <article class="card card--action hover-pop">
+            <div class="card__top">
+              <div class="card__icon card__icon--grad">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+              <span class="chip chip--muted">Metabolic</span>
+            </div>
+            <h3>Diabetes Prediction</h3>
+            <p>Estimates diabetes risk indicators using glucose, BMI, and blood pressure.</p>
+            <a class="btn btn--primary" href="{{ url_for('diabetes') }}">
+              <i class="fa-solid fa-stethoscope"></i>
+              Check Now
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  </body>
+</html>
+

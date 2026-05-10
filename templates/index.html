@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Diagnosis — {{ tagline }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="page">
+      <section class="hero hero--landing fade-in">
+        <div class="hero__content">
+          <div class="badge">
+            <i class="fa-solid fa-shield-heart"></i>
+            <span>Prevention-first healthcare</span>
+          </div>
+          <h1 class="hero__title">Dr. Diagnosis</h1>
+          <p class="hero__tagline">{{ tagline }}</p>
+          <p class="hero__subtitle">
+            A machine learning based health prediction system to support early risk
+            assessment and healthcare awareness.
+          </p>
+
+          <div class="hero__actions">
+            {% if current_user %}
+            <a class="btn btn--primary" href="{{ url_for('dashboard') }}">
+              <i class="fa-solid fa-grid-2"></i>
+              Dashboard
+            </a>
+            {% else %}
+            <a class="btn btn--primary" href="{{ url_for('signup') }}">
+              <i class="fa-solid fa-arrow-right"></i>
+              Get Started
+            </a>
+            <a class="btn btn--ghost" href="{{ url_for('login') }}">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              Login
+            </a>
+            {% endif %}
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat">
+              <div class="stat__num">4</div>
+              <div class="stat__label">Screening modules</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">Secure</div>
+              <div class="stat__label">Session-based login</div>
+            </div>
+            <div class="stat">
+              <div class="stat__num">ML</div>
+              <div class="stat__label">Prediction model</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="glass-card">
+            <div class="glass-card__header">
+              <div class="dot dot--red"></div>
+              <div class="dot dot--yellow"></div>
+              <div class="dot dot--green"></div>
+            </div>
+            <div class="glass-card__body">
+              <div class="pulse">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div class="glass-card__text">
+                <div class="line"></div>
+                <div class="line line--short"></div>
+                <div class="line"></div>
+              </div>
+              <div class="pill">
+                <i class="fa-solid fa-circle-check"></i>
+                Private screening workflow
+              </div>
+              <div class="pill pill--muted">
+                <i class="fa-solid fa-shield-heart"></i>
+                Early awareness, better outcomes
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section fade-in">
+        <div class="section__head">
+          <h2>About</h2>
+          <p>
+            Dr. Diagnosis is a healthcare-focused web platform that supports early health
+            awareness through ML-based screening modules and clear, easy-to-understand results.
+          </p>
+        </div>
+        <div class="grid grid--3">
+          <div class="card card--soft">
+            <div class="card__icon"><i class="fa-solid fa-stethoscope"></i></div>
+            <h3>Simple inputs</h3>
+            <p>Beginner-friendly forms with clean validation and clear results.</p>
+          </div>
+          <div class="card card--soft">
+            <div class="card__icon"><i class="fa-solid fa-shield-virus"></i></div>
+            <h3>Prevention focus</h3>
+            <p>Highlights risk early so you can act before complications.</p>
+          </div>
+          <div class="card card--soft">
+            <div class="card__icon"><i class="fa-solid fa-lock"></i></div>
+            <h3>Private & local</h3>
+            <p>Accounts stored in SQLite and sessions handled by Flask.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section fade-in">
+        <div class="section__head">
+          <h2>Features</h2>
+          <p>
+            A professional, prevention-first experience designed to support early health
+            awareness and risk screening.
+          </p>
+        </div>
+        <div class="grid grid--4">
+          <div class="card">
+            <div class="card__icon card__icon--grad">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>Alzheimer Detection</h3>
+            <p>
+              Cognitive screening assessment to support early awareness and timely follow-up.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card__icon card__icon--grad">
+              <i class="fa-solid fa-heart-circle-bolt"></i>
+            </div>
+            <h3>Heart Disease Prediction</h3>
+            <p>
+              Estimates cardiovascular risk using key vitals and clinically relevant input
+              categories.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card__icon card__icon--grad">
+              <i class="fa-solid fa-head-side-virus"></i>
+            </div>
+            <h3>Depression Check</h3>
+            <p>
+              Mental well-being assessment focused on mood, sleep, energy, and concentration.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card__icon card__icon--grad">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <h3>Diabetes Prediction</h3>
+            <p>
+              Screens diabetes risk indicators using glucose, BMI, and blood pressure inputs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="benefits" class="section fade-in">
+        <div class="section__head">
+          <h2>Benefits</h2>
+          <p>Designed to look impressive, feel smooth, and stay simple to understand.</p>
+        </div>
+        <div class="grid grid--2">
+          <div class="card card--wide">
+            <h3><i class="fa-solid fa-sparkles"></i> Modern UI</h3>
+            <p>
+              Gradient hero, glass effects, soft shadows, hover scale, and fade-in sections.
+            </p>
+            <div class="card__meta">
+              <span class="chip">Responsive</span>
+              <span class="chip">Smooth transitions</span>
+              <span class="chip chip--muted">Healthcare palette</span>
+            </div>
+          </div>
+          <div class="card card--wide">
+            <h3><i class="fa-solid fa-graduation-cap"></i> Project-ready</h3>
+            <p>
+              Clean Flask structure with SQLite authentication, clear module flows, and
+              consistent result presentation.
+            </p>
+            <div class="card__meta">
+              <span class="chip">SQLite</span>
+              <span class="chip">Flask sessions</span>
+              <span class="chip chip--muted">Privacy-first workflow</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    {% include 'partials/footer.html' %}
+    <script src="{{ url_for('static', filename='ui.js') }}"></script>
+  </body>
+</html>
+
